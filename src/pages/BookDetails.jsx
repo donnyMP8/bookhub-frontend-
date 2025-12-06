@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-import booksAPI from "../api/books";
+import * as booksAPI from "../api/books";
 import "./PageStyles.css";
 
 function BookDetails() {
@@ -8,7 +8,7 @@ function BookDetails() {
   const [book, setBook] = useState(null);
 
   useEffect(() => {
-    booksAPI.getBook(id).then(data => setBook(data));
+    booksAPI.getBookById(id).then(data => setBook(data));
   }, [id]);
 
   if (!book) return <p>Loading...</p>;

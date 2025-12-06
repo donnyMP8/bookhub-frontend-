@@ -7,7 +7,7 @@ function Library() {
   const [books, setBooks] = useState([]);
 
   useEffect(() => {
-    booksAPI.getLibraryBooks().then(data => setBooks(data));
+    booksAPI.getAllBooks().then(data => setBooks(data));
   }, []);
 
   return (

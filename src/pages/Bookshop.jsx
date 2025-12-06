@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import BookCard from "../components/BookCard";
-import booksAPI from "../api/books";
+import * as booksAPI from "../api/books";
 import "./PageStyles.css";
 
 function Bookshop() {
@@ -12,7 +12,7 @@ function Bookshop() {
 
   function handleSelect(book) {
     console.log("Selected book:", book);
-    // navigate later
+    // Add navigation later
   }
 
   return (
