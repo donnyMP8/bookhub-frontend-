@@ -19,7 +19,14 @@ function AIAssistant() {
 
   return (
     <div className="ai-box">
-      <h3>AI Assistant</h3>
+      <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+        <img 
+          src="https://cdn-icons-png.flaticon.com/512/4712/4712027.png" 
+          alt="AI Assistant" 
+          style={{ width: "40px", height: "40px" }}
+        />
+        <h3>AI Assistant</h3>
+      </div>
 
       <div className="ai-messages">
         {messages.map((msg, i) => (

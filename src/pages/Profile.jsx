@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
-import usersAPI from "../api/users";
+import * as usersAPI from "../api/users";
 import "./PageStyles.css";
 
 function Profile() {
   const [user, setUser] = useState(null);
 
+  const userId = 1; // temporary until real auth
+
   useEffect(() => {
-    usersAPI.getCurrentUser().then(data => setUser(data));
+    usersAPI.getUser(userId).then(data => setUser(data));
   }, []);
 
   if (!user) return <p>Loading...</p>;

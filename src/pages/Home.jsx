@@ -4,8 +4,7 @@ import "./PageStyles.css";
 
 function Home() {
   function handleSectionSelect(section) {
-    console.log("Selected section:", section);
-    // Later: navigate to sections
+    alert(`You selected: ${section}. This feature is coming soon!`);
   }
 
   return (

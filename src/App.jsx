@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
 
 import Home from "./pages/Home.jsx";
@@ -10,7 +10,7 @@ import Bookshop from "./pages/Bookshop.jsx";
 
 function App() {
   return (
-    <Router>
+    <>
       <Navbar />
 
       <Routes>
@@ -21,7 +21,7 @@ function App() {
         <Route path="/history" element={<BorrowHistory />} />
         <Route path="/shop" element={<Bookshop />} />
       </Routes>
-    </Router>
+    </>
   );
 }
 

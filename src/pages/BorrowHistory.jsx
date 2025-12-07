@@ -1,12 +1,20 @@
 import { useEffect, useState } from "react";
-import borrowsAPI from "../api/borrows";
+import * as borrowsAPI from "../api/borrows";
 import "./PageStyles.css";
 
 function BorrowHistory() {
   const [history, setHistory] = useState([]);
 
+  // Temporary: using userId = 1 until auth is built
+  const userId = 1;
+
   useEffect(() => {
-    borrowsAPI.getHistory().then(data => setHistory(data));
+    
+    borrowsAPI.getAllBorrows().then(data => {
+      // Filter borrows for this user
+      const userBorrows = data.filter(borrow => borrow.user_id === userId);
+      setHistory(userBorrows);
+    });
   }, []);
 
   return (
@@ -16,7 +24,8 @@ function BorrowHistory() {
       <ul className="history-list">
         {history.map(entry => (
           <li key={entry.id}>
-            {entry.book_title} — borrowed on {entry.borrowed_at}
+            Book ID: {entry.book_id} — Borrowed on {new Date(entry.borrowed_at).toLocaleDateString()}
+            {entry.returned ? " (Returned ✅)" : " (Active 📖)"}
           </li>
         ))}
       </ul>
